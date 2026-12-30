@@ -8,7 +8,8 @@ export function convertTemp(celsius: number, unit: TemperatureUnit): number {
 }
 
 export function formatTempValue(celsius: number, unit: TemperatureUnit): number {
-  return Math.round(convertTemp(celsius, unit));
+  const rounded = Math.round(convertTemp(celsius, unit));
+  return rounded === 0 ? 0 : rounded;
 }
 
 export function formatTemp(celsius: number, unit: TemperatureUnit): string {

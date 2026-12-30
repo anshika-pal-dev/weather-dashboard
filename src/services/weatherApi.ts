@@ -6,9 +6,15 @@ import type {
 } from '../types/weather';
 import { buildCityId } from '../utils/formatters';
 
-const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
-const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
-const REVERSE_GEOCODE_URL = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
+const GEOCODING_URL =
+  import.meta.env.VITE_GEOCODING_API_URL ||
+  'https://geocoding-api.open-meteo.com/v1/search';
+const FORECAST_URL =
+  import.meta.env.VITE_FORECAST_API_URL ||
+  'https://api.open-meteo.com/v1/forecast';
+const REVERSE_GEOCODE_URL =
+  import.meta.env.VITE_REVERSE_GEOCODE_URL ||
+  'https://api.bigdatacloud.net/data/reverse-geocode-client';
 
 interface OpenMeteoGeoItem {
   id: number;

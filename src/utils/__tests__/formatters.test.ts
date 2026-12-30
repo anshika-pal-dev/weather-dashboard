@@ -6,6 +6,7 @@ import {
   formatHourlyLabel,
   formatIsoClockTime,
   formatTemp,
+  formatTempValue,
   formatWindSpeed,
   getCompassDirection,
   getUvCategory,
@@ -13,15 +14,32 @@ import {
 } from '../formatters';
 import { describeWeatherCode } from '../weatherCodes';
 
-describe('weather formatters', () => {
-  it('converts and formats Celsius and Fahrenheit temperatures', () => {
+describe('temperature conversion and formatting', () => {
+  it('converts freezing, room, body, and boiling temperatures accurately', () => {
     expect(convertTemp(0, 'C')).toBe(0);
     expect(convertTemp(0, 'F')).toBe(32);
     expect(convertTemp(25, 'F')).toBe(77);
+    expect(convertTemp(100, 'F')).toBe(212);
+    expect(convertTemp(37, 'F')).toBeCloseTo(98.6, 5);
+  });
+
+  it('handles negative temperatures and -40 crossover correctly', () => {
+    expect(convertTemp(-40, 'F')).toBe(-40);
+    expect(convertTemp(-10, 'F')).toBe(14);
+    expect(formatTemp(-40, 'F')).toBe('-40°F');
+    expect(formatTemp(-10, 'C')).toBe('-10°C');
+  });
+
+  it('rounds temperatures cleanly and avoids negative zero', () => {
+    expect(formatTempValue(21.6, 'C')).toBe(22);
+    expect(formatTempValue(37, 'F')).toBe(99);
+    expect(Object.is(formatTempValue(-0.2, 'C'), -0)).toBe(false);
     expect(formatTemp(25.4, 'C')).toBe('25°C');
     expect(formatTemp(25, 'F')).toBe('77°F');
   });
+});
 
+describe('weather formatters', () => {
   it('formats wind speed and compass bearings', () => {
     expect(formatWindSpeed(16, 'C')).toBe('16 km/h');
     expect(formatWindSpeed(16.0934, 'F')).toBe('10 mph');

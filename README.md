@@ -1,5 +1,7 @@
 # AtmosWeather — Weather Dashboard
 
+[![Deploy Weather Dashboard to GitHub Pages](https://github.com/anshika-pal-dev/weather-dashboard/actions/workflows/deploy.yml/badge.svg)](https://github.com/anshika-pal-dev/weather-dashboard/actions/workflows/deploy.yml)
+
 A modern, responsive weather dashboard rebuilt with **React**, **TypeScript**, **Vite**, **Redux Toolkit**, and **Tailwind CSS**, powered by the keyless **Open-Meteo** API.
 
 **Live Demo:** [https://anshika-pal-dev.github.io/weather-dashboard/](https://anshika-pal-dev.github.io/weather-dashboard/)
